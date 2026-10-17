@@ -1,1 +1,5 @@
 .venv
+# cached Parquet data (regenerated from S3 by load_trace / load_buckets)
+data/raw/*.parquet
+data/processed/*.parquet
+data/raw/*.csv
