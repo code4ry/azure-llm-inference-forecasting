@@ -1,6 +1,8 @@
+import os
 import numpy as np
 import pandas as pd
 from pathlib import Path
+from .load_data import load_trace
 
 BUCKET = "5min"          # forecasting granularity (README 3.3)
 HORIZON = 3              # predict 3 buckets = 15 minutes ahead (README 3.4)
@@ -14,13 +16,14 @@ def to_buckets(df, freq=BUCKET):
     })
 
 
-def load_buckets(name, freq=BUCKET):
+def load_buckets(name, dir: str, freq=BUCKET):
     """Return the per-bucket series for 'code' or 'conv', built from load_trace and cached."""
-    path = PROCESSED_DIR / f"{name}_{freq}.parquet"
-    if path.exists():
+    processed_dir = dir + '/processed'
+    path = processed_dir + f"/{name}_{freq}.parquet"
+    if os.path.exists(path):
         return pd.read_parquet(path)
 
-    buckets = to_buckets(load_trace(name), freq)
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    buckets = to_buckets(load_trace(name, dir), freq)
+    processed_dir.mkdir(parents=True, exist_ok=True)
     buckets.to_parquet(path)
     return buckets
