@@ -3,3 +3,7 @@
 data/raw/*.parquet
 data/processed/*.parquet
 data/raw/*.csv
+
+# Python bytecode, regenerated on every run
+__pycache__/
+*.pyc

@@ -1,6 +1,8 @@
 pandas
 numpy
+pyarrow
 scikit-learn
+xgboost
 mlflow
 uvicorn
 pydantic

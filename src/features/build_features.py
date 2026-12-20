@@ -1,8 +1,17 @@
+"""Features for forecasting one target series 15 minutes (HORIZON buckets) ahead.
+
+The no-peeking rule (README 3.5): every feature for bucket t uses only values
+from bucket t - HORIZON or earlier, which is what an autoscaler would know.
+"""
 import numpy as np
 import pandas as pd
 
-HORIZON = 3              # predict 3 buckets = 15 minutes ahead (README 3.4)
-BUCKETS_PER_DAY = 288    # 24h of 5-minute buckets
+from src.utils.utils import BUCKETS_PER_DAY, HORIZON
+
+FEATURE_COLUMNS = [
+    "hour", "is_weekend", "log_last_value", "vs_30min_ago", "vs_1h_ago",
+    "vs_yesterday", "vs_mean_1h", "std_1h", "requests_lag_15min",
+]
 
 def make_features(df, target):
     """Build the features for forecasting `target` 15 minutes (HORIZON buckets) ahead.
